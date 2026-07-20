@@ -33,15 +33,3 @@ criterion         = { version = "0.5", features = ["html_reports"] }
 mockall           = "0.12"
 tempfile          = "3"
 async-trait       = "0.1"
-
-[[bench]]
-name    = "xor_routing"
-harness = false
-
-[[bench]]
-name    = "gossip_dedup"
-harness = false
-
-[[bench]]
-name    = "discovery_beacon"
-harness = false

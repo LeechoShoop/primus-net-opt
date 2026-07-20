@@ -61,12 +61,12 @@ pub struct PrimusNR {
 impl PrimusNR {
     /// Build and self-sign a new Node Record for `addr` using `ml_dsa_sk`
     /// (a raw 4896-byte ML-DSA-87 signing key).
-    pub fn new(addr: SocketAddr, ml_dsa_sk: &[u8]) -> Result<Self> {
+    pub fn new(addr: SocketAddr, ml_dsa_pk: &[u8], ml_dsa_sk: &[u8]) -> Result<Self> {
         let sk_bytes: &[u8; SIGNING_KEY_LEN] = ml_dsa_sk
             .try_into()
             .map_err(|_| anyhow!("ML-DSA signing key must be {} bytes, got {}", SIGNING_KEY_LEN, ml_dsa_sk.len()))?;
         let signer = SigningKey::<MlDsa87>::decode(sk_bytes.into());
-        let public_key = signer.verifying_key().encode().to_vec();
+        let public_key = ml_dsa_pk.to_vec();
 
         let msg = Self::signing_bytes(&addr, &public_key);
         let signature = signer.sign(&msg).to_bytes().to_vec();
